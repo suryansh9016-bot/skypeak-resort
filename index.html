@@ -146,18 +146,18 @@ section{padding:84px 0 10px}
 .review p{line-height:1.65;color:#3c4f42;font-size:15.5px}
 .review b{display:block;margin-top:12px}.review span{color:var(--muted);font-size:13.5px}
 @media(max-width:860px){.reviews{grid-template-columns:1fr}}
-footer{margin-top:90px;background:var(--ink);color:#e9f2ea}
+footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
 .foot-hero{height:230px;position:relative;overflow:hidden}
 .foot-hero img{width:100%;height:100%;object-fit:cover}
-.foot-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,40,29,0),rgba(22,40,29,.55))}
+.foot-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(247,245,239,0),rgba(247,245,239,.85))}
 .foot-inner{padding:36px 0 46px;text-align:center}
 .foot-inner .mtn{display:flex;align-items:center;gap:18px;justify-content:center}
-.foot-inner .mtn::before,.foot-inner .mtn::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.3)}
+.foot-inner .mtn::before,.foot-inner .mtn::after{content:"";height:1px;flex:1;background:rgba(22,40,29,.25)}
 .foot-tag{font-family:"Playfair Display";font-size:21px;letter-spacing:.06em;margin-top:14px}
 .foot-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;text-align:left;margin-top:40px}
-.foot-cols h4{margin:0 0 12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
-.foot-cols p,.foot-cols a{color:#c6d6c9;font-size:15px;line-height:1.7;display:block}
-.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;font-size:13.5px;color:#9db4a2;text-align:center}
+.foot-cols h4{margin:0 0 12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.foot-cols p,.foot-cols a{color:#40584a;font-size:15px;line-height:1.7;display:block}
+.copyright{border-top:1px solid rgba(22,40,29,.15);margin-top:36px;padding-top:20px;font-size:13.5px;color:#6d8272;text-align:center}
 @media(max-width:760px){.foot-cols{grid-template-columns:1fr}}
 
 /* Modal / lightbox */
@@ -176,8 +176,8 @@ footer{margin-top:90px;background:var(--ink);color:#e9f2ea}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:99;transition:.4s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:99;transition:.4s;box-shadow:var(--shadow);max-width:92vw;text-align:center;visibility:hidden;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1;pointer-events:auto}
 
 /* Big pill Call / WhatsApp buttons — side by side, in the hero + sticky mobile bar */
 .pill-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;max-width:520px}
@@ -185,8 +185,8 @@ footer{margin-top:90px;background:var(--ink);color:#e9f2ea}
 .pill svg{width:23px;height:23px;flex:none}
 .pill-call{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a02;box-shadow:0 12px 28px rgba(217,154,31,.4)}
 .pill-call:hover{transform:translateY(-2px)}
-.pill-wa{background:#22b358;color:#fff;box-shadow:0 12px 28px rgba(34,179,88,.38)}
-.pill-wa:hover{transform:translateY(-2px);background:#1da34e}
+.pill-wa{background:#128C7E;color:#fff;box-shadow:0 12px 28px rgba(18,140,126,.38)}
+.pill-wa:hover{transform:translateY(-2px);background:#0f7a6d}
 .sticky-bar{display:none}
 @media(max-width:760px){
   .pill-actions{flex-wrap:nowrap;gap:10px;max-width:100%}
@@ -200,11 +200,11 @@ footer{margin-top:90px;background:var(--ink);color:#e9f2ea}
 
 /* Footer + booking contact actions */
 .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.contact-actions a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";border:1px solid rgba(255,255,255,.35);color:#fff;min-height:44px}
+.contact-actions a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";border:1px solid rgba(22,40,29,.3);color:var(--ink);min-height:44px}
 .contact-actions a svg{width:19px;height:19px;flex:none}
-.contact-actions a.wa{background:#25d366;border-color:#25d366;color:#fff}
+.contact-actions a.wa{background:#128C7E;border-color:#128C7E;color:#fff}
 .contact-actions a:hover{filter:brightness(1.08)}
-.wa-send{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#25d366;color:#fff;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";min-height:44px}
+.wa-send{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#128C7E;color:#fff;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";min-height:44px}
 .wa-send svg{width:19px;height:19px;flex:none}
 </style>
 </head>
@@ -359,7 +359,7 @@ footer{margin-top:90px;background:var(--ink);color:#e9f2ea}
 <footer id="contact">
   <div class="foot-hero"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="Sunlit snow mountains under a bright daylight sky"></div>
   <div class="wrap foot-inner">
-    <div class="mtn"><svg viewBox="0 0 60 38" width="52" height="34" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#fff"/></svg></div>
+    <div class="mtn"><svg viewBox="0 0 60 38" width="52" height="34" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#16281d"/></svg></div>
     <div class="foot-tag">Relax &nbsp;•&nbsp; Rejuvenate &nbsp;•&nbsp; Reconnect</div>
     <div class="foot-cols">
       <div><h4>SkyPeak Resort</h4><p>Breathtaking mountain views, luxury comfort and unforgettable experiences — in bright, open daylight, all year round.</p></div>
