@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=64&amp;q=60">
 <title>SkyPeak Resort — Stay Closer to Nature</title>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=2400&q=80" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --white:#ffffff; --bg:#fbfcfa; --soft:#f3f6f1; --ink:#16281d; --muted:#5c6f62;
-  --gold:#d99a1f; --gold2:#f2b93b; --gold-soft:#fdf3d7; --green:#2e5a3e; --line:#e6ece3;
-  --radius:20px; --shadow:0 18px 50px rgba(22,40,29,.13);
+  --white:#ffffff; --bg:#ffffff; --soft:#f7f7f7; --ink:#1a1a1a; --muted:#5f5f5f;
+  --gold:#d99a1f; --gold2:#f2b93b; --gold-soft:#fdf3d7; --gold-dark:#9a6a0d; --line:#e8e8e8;
+  --wa:#f04d00; --wa2:#ff7a00; --wa-ink:#1f0d00;
+  --radius:20px; --shadow:0 18px 50px rgba(0,0,0,.12);
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:"Outfit",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -39,7 +41,7 @@ nav.main a.active::after{content:"";position:absolute;left:0;right:0;bottom:2px;
 .btn-outline{border-color:var(--gold);color:var(--ink);background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
 .btn-outline:hover{background:var(--gold-soft)}
 .btn-dark{background:var(--ink);color:#fff}
-header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(22,40,29,.08)}
+header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.08)}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
 .mobile-nav{display:none;background:#fff;border-top:1px solid var(--line);padding:10px 20px 18px;box-shadow:0 20px 30px rgba(0,0,0,.08)}
@@ -48,19 +50,19 @@ header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-
 @media(max-width:900px){nav.main,.head-book{display:none}.burger{display:flex}}
 
 /* Hero */
-.hero{position:relative;padding:118px 0 0;background:#eaf2f6}
+.hero{position:relative;padding:118px 0 0;background:#ffffff}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 68%),linear-gradient(0deg,rgba(251,252,250,1) 0%,rgba(251,252,250,0) 22%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 68%),linear-gradient(0deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 22%)}
 .hero-inner{position:relative;z-index:2;padding:34px 0 90px;max-width:640px}
-.eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.28em;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--green)}
+.eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.28em;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--gold-dark)}
 .eyebrow::after{content:"";height:1px;width:74px;background:var(--ink);opacity:.5}
 .hero h1{font-size:clamp(52px,8.5vw,96px);line-height:.98;margin:18px 0 8px;font-weight:600}
 .hero h1 em{font-style:normal;color:var(--gold);display:block}
 .hero h1 .swoosh{display:block;width:min(360px,70%);height:14px;margin-top:6px}
-.hero p.lead{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:#33473a;max-width:440px;margin:14px 0 28px;font-weight:400}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:#3d3d3d;max-width:440px;margin:14px 0 28px;font-weight:400}
 .hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.watch{display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.92);border:1px solid rgba(22,40,29,.18);border-radius:999px;cursor:pointer;font:600 15px "Outfit";color:var(--ink);padding:6px 18px 6px 6px;white-space:nowrap;box-shadow:0 8px 22px rgba(22,40,29,.14)}
+.watch{display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.18);border-radius:999px;cursor:pointer;font:600 15px "Outfit";color:var(--ink);padding:6px 18px 6px 6px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.14)}
 .watch .play{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;background:rgba(255,255,255,.7)}
 .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14px;font-weight:600}
 .hero-meta span b{color:var(--gold);font-size:17px}
@@ -89,29 +91,29 @@ section{padding:84px 0 10px}
 .track{display:flex;transition:transform .55s cubic-bezier(.22,.8,.3,1)}
 .slide{min-width:100%;position:relative}
 .slide img{width:100%;height:430px;object-fit:cover}
-.slide-info{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(10,22,14,.78));color:#fff;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.slide-info{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .slide-info h3{margin:0;font-size:24px}
 .slide-info .specs{font-size:13.5px;opacity:.9;margin-top:5px}
 .price{font-family:"Playfair Display";font-size:30px;font-weight:700;white-space:nowrap}
 .price small{font-family:"Outfit";font-size:13px;font-weight:400;opacity:.85}
-.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#101f14;color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .car-btn.prev{left:14px}.car-btn.next{right:14px}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .dots button{width:34px;height:34px;min-height:34px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.dots i{width:9px;height:9px;border-radius:50%;background:#cbd8cc;display:block}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d9d9d9;display:block}
 .dots button.on i{background:var(--gold);transform:scale(1.35)}
 @media(max-width:900px){.rooms-grid{grid-template-columns:1fr}.slide img{height:320px}}
 
 /* Booking bar — same fields as reference */
-.booking{margin-top:70px;background:var(--ink);color:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;align-items:stretch;box-shadow:var(--shadow)}
-.field{padding:8px 20px;border-right:1px solid rgba(255,255,255,.16)}
-.field label{display:flex;gap:9px;font-size:13px;color:#cfe0d2;align-items:center;margin-bottom:6px}
-.field input,.field select{width:100%;background:transparent;border:0;color:#fff;font:600 16px "Outfit";outline:none;min-height:36px;color-scheme:dark}
+.booking{margin-top:70px;background:#ffffff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;align-items:stretch;box-shadow:var(--shadow)}
+.field{padding:8px 20px;border-right:1px solid rgba(0,0,0,.12)}
+.field label{display:flex;gap:9px;font-size:13px;color:var(--muted);font-weight:600;align-items:center;margin-bottom:6px}
+.field input,.field select{width:100%;background:transparent;border:0;color:var(--ink);font:600 16px "Outfit";outline:none;min-height:36px;color-scheme:light}
 .field select option{color:#111}
 .booking .btn{align-self:center;margin-left:18px}
-.book-note{grid-column:1/-1;padding:12px 6px 2px;font-size:14.5px;color:#ffe9ad;display:none}
+.book-note{grid-column:1/-1;padding:12px 6px 2px;font-size:14.5px;color:var(--gold-dark);font-weight:600;display:none}
 .book-note.show{display:block}
-@media(max-width:860px){.booking{grid-template-columns:1fr 1fr}.field{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:12px 8px}.booking .btn{grid-column:1/-1;margin:14px 0 4px;width:100%}}
+@media(max-width:860px){.booking{grid-template-columns:1fr 1fr}.field{border-right:0;border-bottom:1px solid rgba(0,0,0,.12);padding:12px 8px}.booking .btn{grid-column:1/-1;margin:14px 0 4px;width:100%}}
 
 /* Amenities */
 .amen-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:36px}
@@ -119,7 +121,7 @@ section{padding:84px 0 10px}
 .amen.tall{grid-row:span 2}
 .amen img{width:100%;height:100%;min-height:210px;object-fit:cover}
 .amen.tall img{min-height:440px}
-.amen .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(10,22,14,.75));color:#fff}
+.amen .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}
 .amen .cap h3{margin:0 0 4px;font-size:21px}.amen .cap p{margin:0;font-size:13.5px;opacity:.92}
 .amen.text{padding:26px 22px;display:flex;flex-direction:column;justify-content:center;background:var(--gold-soft)}
 .amen.text h3{margin:0 0 8px;font-size:22px}.amen.text p{margin:0;color:#5c4a12;line-height:1.55;font-size:15px}
@@ -130,7 +132,7 @@ section{padding:84px 0 10px}
 /* Gallery */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font:600 14px "Outfit";cursor:pointer;min-height:44px}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button.on{background:#ffffff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .gal figure{margin:0;border-radius:18px;overflow:hidden;cursor:pointer;position:relative}
 .gal img{width:100%;height:250px;object-fit:cover;transition:transform .5s}
@@ -143,25 +145,25 @@ section{padding:84px 0 10px}
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
 .review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .review .stars{color:var(--gold);letter-spacing:3px;font-size:15px}
-.review p{line-height:1.65;color:#3c4f42;font-size:15.5px}
+.review p{line-height:1.65;color:#3d3d3d;font-size:15.5px}
 .review b{display:block;margin-top:12px}.review span{color:var(--muted);font-size:13.5px}
 @media(max-width:860px){.reviews{grid-template-columns:1fr}}
-footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
+footer{margin-top:90px;background:#ffffff;color:var(--ink)}
 .foot-hero{height:230px;position:relative;overflow:hidden}
 .foot-hero img{width:100%;height:100%;object-fit:cover}
-.foot-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(247,245,239,0),rgba(247,245,239,.85))}
+.foot-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9))}
 .foot-inner{padding:36px 0 46px;text-align:center}
 .foot-inner .mtn{display:flex;align-items:center;gap:18px;justify-content:center}
-.foot-inner .mtn::before,.foot-inner .mtn::after{content:"";height:1px;flex:1;background:rgba(22,40,29,.25)}
+.foot-inner .mtn::before,.foot-inner .mtn::after{content:"";height:1px;flex:1;background:rgba(0,0,0,.25)}
 .foot-tag{font-family:"Playfair Display";font-size:21px;letter-spacing:.06em;margin-top:14px}
 .foot-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;text-align:left;margin-top:40px}
 .foot-cols h4{margin:0 0 12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.foot-cols p,.foot-cols a{color:#40584a;font-size:15px;line-height:1.7;display:block}
-.copyright{border-top:1px solid rgba(22,40,29,.15);margin-top:36px;padding-top:20px;font-size:13.5px;color:#6d8272;text-align:center}
+.foot-cols p,.foot-cols a{color:#444444;font-size:15px;line-height:1.7;display:block}
+.copyright{border-top:1px solid rgba(0,0,0,.15);margin-top:36px;padding-top:20px;font-size:13.5px;color:#6b6b6b;text-align:center}
 @media(max-width:760px){.foot-cols{grid-template-columns:1fr}}
 
 /* Modal / lightbox */
-.modal{position:fixed;inset:0;z-index:90;background:rgba(10,20,13,.82);display:none;align-items:center;justify-content:center;padding:18px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
 .modal-box{background:#fff;border-radius:20px;max-width:860px;width:100%;overflow:hidden;max-height:92dvh;overflow-y:auto}
 .modal-box img{width:100%;height:min(56dvh,480px);object-fit:cover}
@@ -170,7 +172,7 @@ footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
 .modal-box p{color:var(--muted);line-height:1.6;margin:0}
 .m-close{position:absolute}
 .modal-wrap{position:relative;width:100%;max-width:860px}
-.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#101f14;color:#fff;font-size:18px;cursor:pointer}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;font-size:18px;cursor:pointer}
 .tour-nav{display:flex;gap:10px;margin-top:16px}
 .tour-nav button{flex:1;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:600 14px "Outfit";cursor:pointer;padding:12px}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
@@ -185,14 +187,14 @@ footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
 .pill svg{width:23px;height:23px;flex:none}
 .pill-call{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a02;box-shadow:0 12px 28px rgba(217,154,31,.4)}
 .pill-call:hover{transform:translateY(-2px)}
-.pill-wa{background:#128C7E;color:#fff;box-shadow:0 12px 28px rgba(18,140,126,.38)}
-.pill-wa:hover{transform:translateY(-2px);background:#0f7a6d}
+.pill-wa{background-color:#ff6200;background-image:linear-gradient(135deg,var(--wa2),var(--wa));color:var(--wa-ink);border:1.5px solid transparent;box-shadow:0 12px 28px rgba(240,77,0,.45)}
+.pill-wa:hover{transform:translateY(-2px)}
 .sticky-bar{display:none}
 @media(max-width:760px){
   .pill-actions{flex-wrap:nowrap;gap:10px;max-width:100%}
   .pill-actions .pill{flex:1 1 0;min-width:0;min-height:52px;padding:12px 8px;font-size:15.5px;gap:7px}
   .pill-actions .pill svg{width:20px;height:20px}
-  .sticky-bar{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(22,40,29,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .sticky-bar{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   .sticky-bar .pill{flex:1;min-height:54px;padding:13px 10px;font-size:16.5px}
   body{padding-bottom:76px}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -200,29 +202,29 @@ footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
 
 /* Footer + booking contact actions */
 .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.contact-actions a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";border:1px solid rgba(22,40,29,.3);color:var(--ink);min-height:44px}
+.contact-actions a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";border:1px solid rgba(0,0,0,.3);color:var(--ink);min-height:44px}
 .contact-actions a svg{width:19px;height:19px;flex:none}
-.contact-actions a.wa{background:#128C7E;border-color:#128C7E;color:#fff}
+.contact-actions a.wa{background-color:#ff6200;background-image:linear-gradient(135deg,var(--wa2),var(--wa));border-color:transparent;color:var(--wa-ink)}
 .contact-actions a:hover{filter:brightness(1.08)}
-.wa-send{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#128C7E;color:#fff;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";min-height:44px}
+.wa-send{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background-color:#ff6200;background-image:linear-gradient(135deg,var(--wa2),var(--wa));color:var(--wa-ink);border:1.5px solid transparent;border-radius:999px;padding:11px 18px;font:600 14px "Outfit";min-height:44px}
 .wa-send svg{width:19px;height:19px;flex:none}
 
-/* Enquiry section — cream #f7f5ef to match the footer, white cards */
-.enquiry{background:#f7f5ef;margin-top:80px;padding:70px 0 76px}
+/* Enquiry section — clean white, white cards */
+.enquiry{background:#ffffff;margin-top:80px;padding:70px 0 76px}
 .enq-kicker{display:flex;align-items:center;gap:12px;letter-spacing:.28em;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--gold)}
 .enq-kicker::before{content:"";width:34px;height:2px;background:var(--gold);border-radius:2px}
 .enquiry h2{font-size:clamp(32px,4.6vw,48px);line-height:1.12;margin:14px 0 12px;font-weight:600}
 .enquiry h2 em{font-style:normal;color:var(--gold)}
 .enq-sub{color:var(--muted);font-size:16.5px;line-height:1.6;max-width:560px;margin:0}
 .enq-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;margin-top:34px;align-items:start}
-.enq-card{background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(22,40,29,.10);padding:30px 28px}
+.enq-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.10);padding:30px 28px}
 .enq-field{margin-bottom:16px}
 .enq-field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px}
-.enq-field input,.enq-field select{width:100%;background:#faf7ef;border:1px solid #e7dfca;border-radius:9px;padding:12px 14px;font:500 15px "Outfit";color:var(--ink);min-height:48px;outline:none;appearance:none}
-.enq-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316281d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.enq-field input,.enq-field select{width:100%;background:#ffffff;border:1px solid #e3e3e3;border-radius:9px;padding:12px 14px;font:500 15px "Outfit";color:var(--ink);min-height:48px;outline:none;appearance:none}
+.enq-field select{background-image:linear-gradient(45deg,transparent 50%,#1a1a1a 50%),linear-gradient(135deg,#1a1a1a 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 20px) center,calc(100% - 15px) center;background-size:5px 5px,5px 5px;padding-right:38px}
 .enq-field input:focus,.enq-field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,154,31,.18)}
-.enq-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#128C7E;color:#fff;border:0;border-radius:11px;padding:16px 20px;font:700 16.5px "Outfit";cursor:pointer;transition:.25s;box-shadow:0 12px 26px rgba(18,140,126,.32);margin-top:4px}
-.enq-btn:hover{background:#0f7a6d}
+.enq-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background-color:#ff6200;background-image:linear-gradient(135deg,var(--wa2),var(--wa));color:var(--wa-ink);border:2px solid transparent;border-radius:11px;padding:16px 20px;font:700 16.5px "Outfit";cursor:pointer;transition:.25s;box-shadow:0 12px 26px rgba(240,77,0,.32);margin-top:4px}
+.enq-btn:hover{filter:brightness(1.05)}
 .enq-btn svg{width:21px;height:21px;flex:none}
 .ci{display:flex;gap:13px;padding:15px 2px;border-bottom:1px solid var(--line)}
 .ci:first-child{padding-top:2px}
@@ -231,8 +233,88 @@ footer{margin-top:90px;background:#f7f5ef;color:#1d3325}
 .ci h5{margin:0 0 3px;font-size:14.5px;font-weight:700;color:#b57f14;font-family:"Outfit"}
 .ci p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 a.ci{transition:.2s;border-radius:10px}
-a.ci:hover{background:#faf7ef}
+a.ci:hover{background:#f7f7f7}
 @media(max-width:860px){.enq-grid{grid-template-columns:1fr}.enq-card{padding:24px 20px}}
+
+/* --- Dynamic layer --- */
+.hero-bg img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.hero-bg img.on{opacity:1}
+.hero h1 em{transition:opacity .45s ease,transform .45s ease}
+.hero h1 em.swap{opacity:0;transform:translateY(14px)}
+.hero-dots{display:flex;gap:8px;margin-top:22px}
+.hero-dots button{width:44px;height:44px;min-height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.hero-dots i{display:block;width:26px;height:4px;border-radius:4px;background:rgba(0,0,0,.25);transition:.3s}
+.hero-dots button.on i{background:var(--gold);width:38px}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.big-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 20px}
+.big-choices button{min-height:60px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;font:600 15.5px "Outfit";color:var(--ink);cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:.25s}
+.big-choices button small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.big-choices button.on{background:#ffffff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.big-choices button.on small{color:var(--muted)}
+.big-choices button .tick{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent}
+.big-choices button.on .tick{background:var(--gold);border-color:var(--gold);color:#231a02}
+@media(max-width:760px){.big-choices{grid-template-columns:1fr 1fr}.big-choices button{min-height:64px;padding:12px 14px;font-size:15px}}
+.sort-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
+.sort-row label{font-weight:700;font-size:15px}
+.sort-row select{flex:1;min-width:200px;min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;font:600 15.5px "Outfit";color:var(--ink)}
+.showing{color:var(--muted);font-size:14.5px;font-weight:600}
+.room-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.room-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.room-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.room-card .rc-img{position:relative;cursor:pointer;border:0;padding:0;background:none;text-align:left}
+.room-card .rc-img img{width:100%;height:210px;object-fit:cover}
+.rc-badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.rc-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc-body h3{margin:0;font-size:23px}
+.rc-specs{color:var(--muted);font-size:14px;line-height:1.55}
+.rc-price{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px}
+.rc-price b{font-family:"Playfair Display";font-size:30px}
+.rc-price span{color:var(--muted);font-size:13.5px}
+.rc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rc-actions button{min-height:54px;border-radius:13px;font:700 15px "Outfit";cursor:pointer;transition:.25s}
+.rc-actions button:first-child{border:1.5px solid var(--gold);background:#fff;color:var(--ink)}
+.rc-actions button:first-child:hover{background:var(--gold-soft)}
+.rc-pick{border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a02}
+.room-card.picked{outline:2.5px solid var(--gold);outline-offset:-2.5px}
+@media(max-width:900px){.room-cards{grid-template-columns:1fr}.room-card .rc-img img{height:230px}}
+.booking{grid-template-columns:1fr 1fr .85fr 1.1fr auto}
+.live-estimate{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:var(--gold-soft);border:1px solid rgba(217,154,31,.35);color:var(--ink);border-radius:14px;padding:14px 18px;margin-top:14px;font-size:15px}
+.live-estimate b{color:var(--gold-dark);font-size:19px}
+.live-estimate .warn{color:#b42318;font-weight:600}
+@media(max-width:860px){.booking{grid-template-columns:1fr 1fr}.live-estimate{flex-direction:column;align-items:flex-start;gap:4px}}
+.exp-panel{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.exp-panel img{width:100%;height:100%;min-height:340px;object-fit:cover;transition:opacity .4s}
+.exp-body{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+.exp-body h3{font-size:32px;margin:0 0 10px}
+.exp-body p{color:var(--muted);line-height:1.65;margin:0 0 16px;font-size:16px}
+.exp-body ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.exp-body li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.5}
+.exp-body li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:#9a6a0d;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.exp-fade{opacity:0;transform:translateY(8px)}
+.exp-body,.exp-panel img{transition:opacity .35s ease,transform .35s ease}
+@media(max-width:860px){.exp-panel{grid-template-columns:1fr}.exp-panel img{min-height:230px;height:230px}.exp-body{padding:26px 22px}}
+.quote-box{background:#ffffff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px;padding:44px 40px 30px;margin-top:44px;text-align:center;position:relative;overflow:hidden}
+.quote-box .stars{color:var(--gold);letter-spacing:5px;font-size:18px}
+.quote-text{font-family:"Playfair Display";font-size:clamp(22px,3.6vw,32px);line-height:1.45;max-width:760px;margin:18px auto 14px;transition:opacity .4s,transform .4s}
+.quote-text.swap,.quote-who.swap{opacity:0;transform:translateY(10px)}
+.quote-who{transition:opacity .4s,transform .4s;color:var(--muted);font-size:15px}
+.quote-who b{color:var(--ink);display:block;font-size:17px;margin-bottom:2px}
+.quote-nav{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.quote-nav button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:#ffffff;color:var(--ink);padding:12px 22px;font:600 15px "Outfit";cursor:pointer;transition:.25s}
+.quote-nav button.on{background:var(--gold);border-color:var(--gold);color:#231a02}
+@media(max-width:560px){.quote-box{padding:34px 20px 24px}.quote-nav button{flex:1;padding:12px 8px}}
+.light-nav{display:flex;gap:10px;margin-top:14px;align-items:center}
+.light-nav button{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:600 15px "Outfit";cursor:pointer}
+.light-count{font-weight:700;color:var(--muted);white-space:nowrap}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.spec-grid div{background:var(--soft);border-radius:14px;padding:14px 16px}
+.spec-grid small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.spec-grid b{font-size:16px}
+@media(max-width:560px){.spec-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.hero-bg::after{background:linear-gradient(180deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.44) 46%,rgba(255,255,255,.14) 78%),linear-gradient(0deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 16%)}}
+/* Booking card stays clean white; Guests + Stay get full-width rows on phones so the room name + price never clip */
+@media(max-width:860px){.booking .field:nth-child(3),.booking .field:nth-child(4){grid-column:1/-1}.booking #bookRoom{font-size:16px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.hero-bg img{animation:none;transition:none}.hero h1 em,.quote-text,.exp-body{transition:none}}
 </style>
 </head>
 <body>
@@ -240,7 +322,7 @@ a.ci:hover{background:#faf7ef}
 <header id="header">
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="SkyPeak Resort home">
-      <svg viewBox="0 0 60 38" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#16281d"/><path d="M29 13 L33 6 L37 13 L34.5 11.4 L33 13.4 L31.5 11.4 Z" fill="#fff"/></svg>
+      <svg viewBox="0 0 60 38" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#1a1a1a"/><path d="M29 13 L33 6 L37 13 L34.5 11.4 L33 13.4 L31.5 11.4 Z" fill="#fff"/></svg>
       <span>SkyPeak<small>RESORT</small></span>
     </a>
     <nav class="main" aria-label="Main">
@@ -257,10 +339,15 @@ a.ci:hover{background:#faf7ef}
 
 <!-- HERO — same layout as your reference, in bright daylight -->
 <div class="hero" id="home">
-  <div class="hero-bg"><img src="https://i.natgeofe.com/n/bd55aa92-9ddf-4e45-a923-3acf936f7fcf/fairmont-banff-springs-hotel-alberta-canada_4x3.jpg" alt="Fairmont Banff Springs castle resort in the forest below cloud-topped peaks, Banff, Canada"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <img class="on" src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=2400&q=80" alt="" width="3000" height="1688" fetchpriority="high" decoding="async">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="" width="2000" height="1333" decoding="async">
+    <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1440&h=1800&q=80" alt="" width="1440" height="1800" decoding="async">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80" alt="" width="2000" height="1333" decoding="async">
+  </div>
   <div class="wrap hero-inner">
     <div class="eyebrow">Welcome to SkyPeak Resort</div>
-    <h1>Stay Closer <em>to Nature</em>
+    <h1>Stay Closer <em id="rotateWord">to Nature</em>
       <svg class="swoosh" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11 C 110 2, 250 2, 358 8" stroke="#d99a1f" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
     </h1>
     <p class="lead">Breathtaking mountain views, luxury comfort and unforgettable experiences await you.</p>
@@ -273,8 +360,9 @@ a.ci:hover{background:#faf7ef}
       <a class="pill pill-wa" href="https://wa.me/918630822388?text=Hello%20SkyPeak%20Resort%2C%20I%20want%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener" aria-label="Chat with SkyPeak Resort on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>WhatsApp</a>
     </div>
     <div class="hero-meta">
-      <span><b>4.9 ★</b> Guest rating</span><span><b>120+</b> Rooms &amp; chalets</span><span><b>2,400 m</b> Above sea level</span>
+      <span><b><span data-count="4.9" data-dec="1">0</span> ★</b> Guest rating</span><span><b><span data-count="120">0</span>+</b> Rooms &amp; chalets</span><span><b><span data-count="2400">0</span> m</b> Above sea level</span>
     </div>
+    <div class="hero-dots" id="heroDots" role="group" aria-label="Hero photos"></div>
   </div>
 </div>
 
@@ -313,16 +401,55 @@ a.ci:hover{background:#faf7ef}
       <div class="carousel" aria-roledescription="carousel" aria-label="Rooms carousel">
         <button class="car-btn prev" id="prevBtn" aria-label="Previous room">←</button>
         <div class="track" id="track">
-          <div class="slide"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=2000&q=80" alt="Deluxe Room interior with a crisp white bed and bright window light">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80" alt="Deluxe Room interior with a crisp white bed and bright window light">
             <div class="slide-info"><div><h3>🛏 Deluxe Room</h3><div class="specs">King bed · Balcony · 2 Guests · Mountain view</div></div><div class="price">$199 <small>/ night</small></div></div></div>
-          <div class="slide"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=2000&q=80" alt="Bright suite interior with a white bed, big windows and a glass-walled shower">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80" alt="Bright suite interior with a white bed, big windows and a glass-walled shower">
             <div class="slide-info"><div><h3>🛏 Lake View Suite</h3><div class="specs">King bed · Glass shower · 3 Guests · Lake view</div></div><div class="price">$249 <small>/ night</small></div></div></div>
-          <div class="slide"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=80" alt="Elegant suite interior with a sofa lounge and a white bed">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80" alt="Elegant suite interior with a sofa lounge and a white bed">
             <div class="slide-info"><div><h3>🛏 Peak Chalet</h3><div class="specs">Sofa lounge · King bed · 4 Guests · Full lodge</div></div><div class="price">$329 <small>/ night</small></div></div></div>
         </div>
         <button class="car-btn next" id="nextBtn" aria-label="Next room">→</button>
       </div>
       <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="big-choices" id="roomFilters" role="group" aria-label="Filter rooms">
+      <button class="on" data-rf="all"><span>All stays<small>Every room &amp; chalet</small></span><span class="tick">✓</span></button>
+      <button data-rf="couples"><span>For two<small>Cosy rooms for 2 guests</small></span><span class="tick">✓</span></button>
+      <button data-rf="family"><span>Families &amp; groups<small>Sleeps 3 or more</small></span><span class="tick">✓</span></button>
+      <button data-rf="view"><span>Best views<small>Lake &amp; peak outlooks</small></span><span class="tick">✓</span></button>
+    </div>
+    <div class="sort-row">
+      <label for="roomSort">Sort stays</label>
+      <select id="roomSort">
+        <option value="featured">Featured order</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="guests">Most guests first</option>
+      </select>
+      <span class="showing" id="roomShowing" role="status"></span>
+    </div>
+    <div class="room-cards" id="roomCards">
+      <article class="room-card" data-name="Deluxe Room" data-price="199" data-guests="2" data-tags="couples" data-img="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80" data-alt="Deluxe Room interior with a crisp white bed and bright window light" data-bed="King bed" data-view="Mountain view" data-space="Balcony" data-desc="A bright, calm room with a crisp white king bed and morning light over the balcony — made for slow starts and mountain air.">
+        <button class="rc-img" data-detail aria-label="View Deluxe Room details"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80" alt="Deluxe Room interior with a crisp white bed and bright window light"><span class="rc-badge">Mountain view · 2 guests</span></button>
+        <div class="rc-body"><h3>Deluxe Room</h3><div class="rc-specs">King bed · Balcony · 2 Guests · Mountain view</div>
+        <div class="rc-price"><b>$199</b><span>/ night</span></div>
+        <div class="rc-actions"><button data-detail>View details</button><button class="rc-pick" data-pick>Book this stay</button></div></div>
+      </article>
+      <article class="room-card" data-name="Lake View Suite" data-price="249" data-guests="3" data-tags="family view" data-img="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80" data-alt="Bright suite interior with a white bed, big windows and a glass-walled shower" data-bed="King bed" data-view="Lake view" data-space="Glass shower" data-desc="Big windows, a glass-walled shower and the lake changing colour through the day — our brightest suite, with room for three.">
+        <button class="rc-img" data-detail aria-label="View Lake View Suite details"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80" alt="Bright suite interior with a white bed, big windows and a glass-walled shower"><span class="rc-badge">Lake view · 3 guests</span></button>
+        <div class="rc-body"><h3>Lake View Suite</h3><div class="rc-specs">King bed · Glass shower · 3 Guests · Lake view</div>
+        <div class="rc-price"><b>$249</b><span>/ night</span></div>
+        <div class="rc-actions"><button data-detail>View details</button><button class="rc-pick" data-pick>Book this stay</button></div></div>
+      </article>
+      <article class="room-card" data-name="Peak Chalet" data-price="329" data-guests="4" data-tags="family view" data-img="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80" data-alt="Elegant suite interior with a sofa lounge and a white bed" data-bed="King bed" data-view="Full lodge outlook" data-space="Sofa lounge" data-desc="A full lodge feel with a sofa lounge to gather in and space for four — the chalet families and groups come back for.">
+        <button class="rc-img" data-detail aria-label="View Peak Chalet details"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80" alt="Elegant suite interior with a sofa lounge and a white bed"><span class="rc-badge">Full lodge · 4 guests</span></button>
+        <div class="rc-body"><h3>Peak Chalet</h3><div class="rc-specs">Sofa lounge · King bed · 4 Guests · Full lodge</div>
+        <div class="rc-price"><b>$329</b><span>/ night</span></div>
+        <div class="rc-actions"><button data-detail>View details</button><button class="rc-pick" data-pick>Book this stay</button></div></div>
+      </article>
     </div>
   </div>
 
@@ -334,7 +461,11 @@ a.ci:hover{background:#faf7ef}
       <div class="field"><label>👥 Guests</label>
         <select id="guests"><option value="1">1 Adult</option><option value="2" selected>2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option><option value="5">Family · 5+</option></select>
       </div>
+      <div class="field"><label>🛏 Stay</label>
+        <select id="bookRoom"><option value="0" selected>Deluxe Room · $199</option><option value="1">Lake View Suite · $249</option><option value="2">Peak Chalet · $329</option></select>
+      </div>
       <button type="submit" class="btn btn-gold">Book Now <span aria-hidden="true">→</span></button>
+      <div class="live-estimate" id="liveEstimate" aria-live="polite"></div>
       <div class="book-note" id="bookNote" role="status"></div>
     </form>
   </div>
@@ -344,13 +475,27 @@ a.ci:hover{background:#faf7ef}
 <section id="amenities">
   <div class="wrap">
     <div class="sec-head reveal"><div class="kicker">Amenities</div><h2>Everything You Need,<br>in the <em>Sunshine</em></h2></div>
+    <div class="big-choices" id="expTabs" role="tablist" aria-label="Experiences">
+      <button class="on" role="tab" aria-selected="true" data-exp="0"><span>Relax<small>Spa, pool &amp; yoga</small></span><span class="tick">✓</span></button>
+      <button role="tab" aria-selected="false" data-exp="1"><span>Adventure<small>Treks, ski &amp; paragliding</small></span><span class="tick">✓</span></button>
+      <button role="tab" aria-selected="false" data-exp="2"><span>Views<small>Sun deck &amp; lake lounge</small></span><span class="tick">✓</span></button>
+      <button role="tab" aria-selected="false" data-exp="3"><span>Dine<small>Restaurant &amp; terrace café</small></span><span class="tick">✓</span></button>
+    </div>
+    <div class="exp-panel reveal">
+      <img id="expImg" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80" alt="Massage therapist pouring warm oil during a relaxing spa treatment">
+      <div class="exp-body" id="expBody">
+        <h3 id="expTitle">Spa &amp; Wellness</h3>
+        <p id="expText">Hot tub, sauna, steam and massage rooms — plus sunrise yoga on the deck, every morning at 7 AM.</p>
+        <ul id="expList"><li>Massage and wellness treatments</li><li>Resort pool and sun deck outside</li><li>Sunrise yoga at 7 AM</li></ul>
+      </div>
+    </div>
     <div class="amen-grid">
-      <div class="amen tall reveal"><img src="https://images.pexels.com/photos/12901112/pexels-photo-12901112.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="The Matterhorn above Zermatt, Switzerland, wrapped in sky and clouds"><div class="cap"><h3>Summit Views &amp; Sun Deck</h3><p>Wake up to a full mountain panorama — peaks, sky and drifting clouds.</p></div></div>
-      <div class="amen reveal"><img src="https://a.storyblok.com/f/287000/3000x1688/debfe4a7e1/courchevel.jpg" alt="Snow-white slopes and pine forest at Courchevel in the French Alps"><div class="cap"><h3>Ski Slopes &amp; Terrace</h3><p>Snow-white slopes, pine forest and fresh local food served all day in the light.</p></div></div>
-      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=2000&q=80" alt="Massage therapist pouring warm oil during a relaxing spa treatment"><div class="cap"><h3>Spa &amp; Wellness</h3><p>Hot tub, sauna, steam and massage rooms — plus sunrise yoga on the deck, every morning at 7 AM.</p></div></div>
-      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=2000&q=80" alt="Hikers with backpacks walking a mountain trail beneath snowy peaks"><div class="cap"><h3>Adventure Desk</h3><p>Guided treks, skiing, paragliding and lake trips — book at reception, gear included.</p></div></div>
-      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80" alt="Turquoise mountain lake in the Dolomites under jagged peaks"><div class="cap"><h3>Lake Lounge</h3><p>Read, relax and watch the light change over the water.</p></div></div>
-      <div class="amen wide reveal"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2000&q=80" alt="Resort pool with loungers and green mountains behind it"><div class="cap"><h3>Resort Pool &amp; Gardens</h3><p>Swim and sunbathe outside, with green mountains all around the pool deck.</p></div></div>
+      <div class="amen tall reveal"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="The Matterhorn above Zermatt, Switzerland, wrapped in sky and clouds"><div class="cap"><h3>Summit Views &amp; Sun Deck</h3><p>Wake up to a full mountain panorama — peaks, sky and drifting clouds.</p></div></div>
+      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=2400&q=80" alt="Snow-white slopes and pine forest at Courchevel in the French Alps"><div class="cap"><h3>Ski Slopes &amp; Terrace</h3><p>Snow-white slopes, pine forest and fresh local food served all day in the light.</p></div></div>
+      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80" alt="Massage therapist pouring warm oil during a relaxing spa treatment"><div class="cap"><h3>Spa &amp; Wellness</h3><p>Hot tub, sauna, steam and massage rooms — plus sunrise yoga on the deck, every morning at 7 AM.</p></div></div>
+      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=80" alt="Hikers with backpacks walking a mountain trail beneath snowy peaks"><div class="cap"><h3>Adventure Desk</h3><p>Guided treks, skiing, paragliding and lake trips — book at reception, gear included.</p></div></div>
+      <div class="amen reveal"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=80" alt="Turquoise mountain lake in the Dolomites under jagged peaks"><div class="cap"><h3>Lake Lounge</h3><p>Read, relax and watch the light change over the water.</p></div></div>
+      <div class="amen wide reveal"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80" alt="Resort pool with loungers and green mountains behind it"><div class="cap"><h3>Resort Pool &amp; Gardens</h3><p>Swim and sunbathe outside, with green mountains all around the pool deck.</p></div></div>
     </div>
   </div>
 </section>
@@ -359,25 +504,34 @@ a.ci:hover{background:#faf7ef}
 <section id="gallery">
   <div class="wrap">
     <div class="sec-head reveal"><div class="kicker">Gallery</div><h2>SkyPeak in <em>Daylight</em></h2><p>Tap any photo to view it full-screen.</p></div>
-    <div class="filters" role="group" aria-label="Gallery filter">
-      <button class="on" data-f="all">All</button><button data-f="rooms">Rooms</button><button data-f="resort">Resort</button><button data-f="view">Views</button>
+    <div class="big-choices" id="galFilters" role="group" aria-label="Gallery filter">
+      <button class="on" data-f="all"><span>All photos<small>Rooms, resort &amp; views</small></span><span class="tick">✓</span></button>
+      <button data-f="rooms"><span>Rooms<small>Inside the stays</small></span><span class="tick">✓</span></button>
+      <button data-f="resort"><span>Resort<small>Pool &amp; grounds</small></span><span class="tick">✓</span></button>
+      <button data-f="view"><span>Views<small>Peaks &amp; lakes</small></span><span class="tick">✓</span></button>
     </div>
+    <p class="showing" id="galShowing" role="status" style="margin:0 0 18px"></p>
     <div class="gal" id="gal">
-      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=2000&q=80" alt="Bright suite interior with a white bed, big windows and a glass-walled shower"><figcaption>Bright Suite · Inside</figcaption></figure>
-      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=2000&q=80" alt="Deluxe Room interior with a crisp white bed and bright window light"><figcaption>Deluxe Room · Inside</figcaption></figure>
-      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=80" alt="Elegant suite interior with a sofa lounge and a white bed"><figcaption>Elegant Suite · Inside</figcaption></figure>
-      <figure data-cat="resort"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2000&q=80" alt="Resort pool with loungers and green mountains behind it"><figcaption>Resort Pool · Outside</figcaption></figure>
-      <figure data-cat="resort"><img src="https://i.natgeofe.com/n/bd55aa92-9ddf-4e45-a923-3acf936f7fcf/fairmont-banff-springs-hotel-alberta-canada_4x3.jpg" alt="Fairmont Banff Springs castle resort in the forest, Banff, Canada"><figcaption>Banff Springs · Canada</figcaption></figure>
-      <figure data-cat="view"><img src="https://images.pexels.com/photos/12901112/pexels-photo-12901112.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="The Matterhorn above Zermatt, Switzerland, with sky and clouds"><figcaption>Matterhorn · Zermatt</figcaption></figure>
-      <figure data-cat="view"><img src="https://a.storyblok.com/f/287000/3000x1688/debfe4a7e1/courchevel.jpg" alt="Snow-white ski resort of Courchevel in the French Alps"><figcaption>Courchevel · France</figcaption></figure>
-      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80" alt="Turquoise mountain lake in the Dolomites, Italy"><figcaption>Dolomites Lake · Italy</figcaption></figure>
-      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="Sunlit snow mountains under a bright daylight sky"><figcaption>Snow Peaks · Daylight</figcaption></figure>
+      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80" alt="Bright suite interior with a white bed, big windows and a glass-walled shower"><figcaption>Bright Suite · Inside</figcaption></figure>
+      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80" alt="Deluxe Room interior with a crisp white bed and bright window light"><figcaption>Deluxe Room · Inside</figcaption></figure>
+      <figure data-cat="rooms"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80" alt="Elegant suite interior with a sofa lounge and a white bed"><figcaption>Elegant Suite · Inside</figcaption></figure>
+      <figure data-cat="resort"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80" alt="Resort pool with loungers and green mountains behind it"><figcaption>Resort Pool · Outside</figcaption></figure>
+      <figure data-cat="resort"><img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=2000&q=80" alt="Fairmont Banff Springs castle resort in the forest, Banff, Canada"><figcaption>Banff Springs · Canada</figcaption></figure>
+      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="The Matterhorn above Zermatt, Switzerland, with sky and clouds"><figcaption>Matterhorn · Zermatt</figcaption></figure>
+      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=2400&q=80" alt="Snow-white ski resort of Courchevel in the French Alps"><figcaption>Courchevel · France</figcaption></figure>
+      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=80" alt="Turquoise mountain lake in the Dolomites, Italy"><figcaption>Dolomites Lake · Italy</figcaption></figure>
+      <figure data-cat="view"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80" alt="Sunlit snow mountains under a bright daylight sky"><figcaption>Snow Peaks · Daylight</figcaption></figure>
     </div>
 
-    <div class="reviews">
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Woke up to snow peaks right outside our window. The brightest, calmest stay we have ever had — breakfast on the terrace was unreal.”</p><b>Ananya &amp; Rohan</b><span>Deluxe Room · Honeymoon stay</span></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Pool in the morning, trek in the afternoon, spa by evening. Staff arranged everything. Our kids still talk about the lake suite.”</p><b>The Mehta Family</b><span>Lake View Suite · Family trip</span></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Booked the chalet for a work retreat. Fast Wi-Fi, huge views and total quiet at night. We extended by two days.”</p><b>Daniel K.</b><span>Peak Chalet · Group retreat</span></div>
+    <div class="quote-box reveal" aria-label="Guest reviews">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p class="quote-text" id="quoteText">“Woke up to snow peaks right outside our window. The brightest, calmest stay we have ever had — breakfast on the terrace was unreal.”</p>
+      <div class="quote-who" id="quoteWho"><b>Ananya &amp; Rohan</b>Deluxe Room · Honeymoon stay</div>
+      <div class="quote-nav" id="quoteNav" role="group" aria-label="Choose a guest review">
+        <button class="on" data-q="0">Ananya &amp; Rohan</button>
+        <button data-q="1">The Mehta Family</button>
+        <button data-q="2">Daniel K.</button>
+      </div>
     </div>
   </div>
 </section>
@@ -414,9 +568,9 @@ a.ci:hover{background:#faf7ef}
 
 <!-- FOOTER -->
 <footer id="contact">
-  <div class="foot-hero"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80" alt="Sunlit snow mountains under a bright daylight sky"></div>
+  <div class="foot-hero"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80" alt="Sunlit snow mountains under a bright daylight sky"></div>
   <div class="wrap foot-inner">
-    <div class="mtn"><svg viewBox="0 0 60 38" width="52" height="34" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#16281d"/></svg></div>
+    <div class="mtn"><svg viewBox="0 0 60 38" width="52" height="34" fill="none" aria-hidden="true"><path d="M2 34 L18 8 L26 20 L33 6 L44 22 L49 15 L58 34 Z" fill="#1a1a1a"/></svg></div>
     <div class="foot-tag">Relax &nbsp;•&nbsp; Rejuvenate &nbsp;•&nbsp; Reconnect</div>
     <div class="foot-cols">
       <div><h4>SkyPeak Resort</h4><p>Breathtaking mountain views, luxury comfort and unforgettable experiences — in bright, open daylight, all year round.</p></div>
@@ -437,7 +591,7 @@ a.ci:hover{background:#faf7ef}
 <div class="modal" id="tourModal" role="dialog" aria-modal="true" aria-label="Resort photo tour">
   <div class="modal-wrap">
     <button class="x" data-close aria-label="Close">✕</button>
-    <div class="modal-box"><img id="tourImg" src="https://i.natgeofe.com/n/bd55aa92-9ddf-4e45-a923-3acf936f7fcf/fairmont-banff-springs-hotel-alberta-canada_4x3.jpg" alt="Resort tour photo"><div class="m-body"><h3 id="tourTitle">Banff Springs</h3><p id="tourText">A castle resort in the forest below cloud-topped peaks — Fairmont Banff Springs, Banff, Canada.</p>
+    <div class="modal-box"><img id="tourImg" src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=2000&q=80" alt="Resort tour photo"><div class="m-body"><h3 id="tourTitle">Banff Springs</h3><p id="tourText">A castle resort in the forest below cloud-topped peaks — Fairmont Banff Springs, Banff, Canada.</p>
     <div class="tour-nav"><button id="tourPrev">← Previous</button><button id="tourNext">Next →</button></div></div></div>
   </div>
 </div>
@@ -446,7 +600,27 @@ a.ci:hover{background:#faf7ef}
 <div class="modal" id="lightModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="modal-wrap">
     <button class="x" data-close aria-label="Close">✕</button>
-    <div class="modal-box"><img id="lightImg" src="https://i.natgeofe.com/n/bd55aa92-9ddf-4e45-a923-3acf936f7fcf/fairmont-banff-springs-hotel-alberta-canada_4x3.jpg" alt="Resort photo"><div class="m-body"><h3 id="lightCap"></h3></div></div>
+    <div class="modal-box"><img id="lightImg" src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=2000&q=80" alt="Resort photo"><div class="m-body"><h3 id="lightCap"></h3>
+    <div class="light-nav"><button id="lightPrev">← Previous</button><span class="light-count" id="lightCount"></span><button id="lightNext">Next →</button></div></div></div>
+  </div>
+</div>
+
+<!-- ROOM DETAIL POPUP -->
+<div class="modal" id="roomModal" role="dialog" aria-modal="true" aria-label="Room details">
+  <div class="modal-wrap">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div class="modal-box"><img id="roomImg" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80" alt="Room photo"><div class="m-body">
+      <h3 id="roomTitle">Deluxe Room</h3><p id="roomDesc"></p>
+      <div class="spec-grid">
+        <div><small>Price</small><b id="roomPrice"></b></div>
+        <div><small>Guests</small><b id="roomGuests"></b></div>
+        <div><small>Bed</small><b id="roomBed"></b></div>
+        <div><small>View</small><b id="roomView"></b></div>
+        <div><small>Space</small><b id="roomSpace"></b></div>
+        <div><small>Check-in / out</small><b>2:00 PM / 11:00 AM</b></div>
+      </div>
+      <button class="btn btn-gold" id="roomBook" style="width:100%">Book this stay →</button>
+    </div></div>
   </div>
 </div>
 
@@ -481,23 +655,38 @@ a.ci:hover{background:#faf7ef}
   track.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
   track.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40){go(idx+(dx<0?1:-1));restart()}startX=null},{passive:true});
 
-  // Booking — real dates, nights & total for the selected room
-  var prices=[199,249,329], names=['Deluxe Room','Lake View Suite','Peak Chalet'];
-  var ci=$('#checkIn'), co=$('#checkOut'), note=$('#bookNote');
+  // Booking — live estimate from dates, guests & selected stay
+  var prices=[199,249,329], names=['Deluxe Room','Lake View Suite','Peak Chalet'], caps=[2,3,4];
+  var ci=$('#checkIn'), co=$('#checkOut'), note=$('#bookNote'), bookRoom=$('#bookRoom'), liveEst=$('#liveEstimate');
   function fmt(d){return d.toISOString().slice(0,10)}
   var today=new Date(), out=new Date(Date.now()+2*864e5);
   ci.value=fmt(today); ci.min=fmt(today); co.value=fmt(out); co.min=fmt(today);
-  ci.addEventListener('change',function(){co.min=ci.value; if(co.value<=ci.value){var n=new Date(new Date(ci.value).getTime()+864e5); co.value=fmt(n)}});
+  function nightsNow(){return Math.round((new Date(co.value)-new Date(ci.value))/864e5)}
+  function updateEstimate(){
+    var r=+bookRoom.value, nights=nightsNow(), guests=+$('#guests').value;
+    $$('.room-card').forEach(function(c,i){c.classList.toggle('picked',names.indexOf(c.getAttribute('data-name'))===r)});
+    if(!(nights>0)){liveEst.innerHTML='<span class="warn">Pick a check-out date after check-in to see your estimate.</span>';return}
+    var total=nights*prices[r];
+    var warn=guests>caps[r]?' <span class="warn">'+names[r]+' sleeps '+caps[r]+' — a bigger stay may suit '+guests+' guests.</span>':'';
+    liveEst.innerHTML='<span><b>'+names[r]+'</b> · $'+prices[r]+' / night</span><span>'+nights+' night'+(nights>1?'s':'')+' · '+guests+' guest'+(guests>1?'s':'')+'</span><span>Estimated total <b>$'+total.toLocaleString('en-US')+'</b></span>'+warn;
+  }
+  window.__skyEstimate=updateEstimate;
+  ci.addEventListener('change',function(){co.min=ci.value; if(co.value<=ci.value){var n=new Date(new Date(ci.value).getTime()+864e5); co.value=fmt(n)} updateEstimate()});
+  co.addEventListener('change',updateEstimate);
+  $('#guests').addEventListener('change',updateEstimate);
+  bookRoom.addEventListener('change',function(){go(+bookRoom.value);restart();updateEstimate()});
+  updateEstimate();
   $('#bookForm').addEventListener('submit',function(e){
     e.preventDefault();
-    var nights=Math.round((new Date(co.value)-new Date(ci.value))/864e5);
+    var r=+bookRoom.value;
+    var nights=nightsNow();
     if(!(nights>0)){note.textContent='Please pick a check-out date after your check-in date.';note.classList.add('show');return}
-    var total=nights*prices[idx];
+    var total=nights*prices[r];
     var guestsTxt=$('#guests').options[$('#guests').selectedIndex].text;
-    var waMsg=encodeURIComponent('Hello SkyPeak Resort, I want to book the '+names[idx]+' from '+ci.value+' to '+co.value+' ('+nights+' night'+(nights>1?'s':'')+', '+guestsTxt+'). Estimated total $'+total+'. Please confirm availability.');
-    note.innerHTML='✓ <b>'+names[idx]+'</b> · '+ci.value+' → '+co.value+' · '+nights+' night'+(nights>1?'s':'')+' · '+$('#guests').value+' guest(s) · Estimated total <b>$'+total+'</b> — priced on the room shown in the carousel above. Change the room and press Book Now to re-price.'
+    var waMsg=encodeURIComponent('Hello SkyPeak Resort, I want to book the '+names[r]+' from '+ci.value+' to '+co.value+' ('+nights+' night'+(nights>1?'s':'')+', '+guestsTxt+'). Estimated total $'+total+'. Please confirm availability.');
+    note.innerHTML='✓ <b>'+names[r]+'</b> · '+ci.value+' → '+co.value+' · '+nights+' night'+(nights>1?'s':'')+' · '+$('#guests').value+' guest(s) · Estimated total <b>$'+total.toLocaleString('en-US')+'</b>.'
       +'<br><a class="wa-send" target="_blank" rel="noopener" href="https://wa.me/918630822388?text='+waMsg+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Send this enquiry on WhatsApp</a>';
-    note.classList.add('show'); toast('Estimate ready: '+names[idx]+', '+nights+' night(s), $'+total);
+    note.classList.add('show'); toast('Estimate ready: '+names[r]+', '+nights+' night(s), $'+total.toLocaleString('en-US'));
   });
 
   // Enquiry form — opens WhatsApp with the filled details ready to send
@@ -519,27 +708,47 @@ a.ci:hover{background:#faf7ef}
     window.open('https://wa.me/918630822388?text='+encodeURIComponent(msg),'_blank');
   });
 
-  // Gallery filter + lightbox
-  $$('.filters button').forEach(function(btn){btn.addEventListener('click',function(){
-    $$('.filters button').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');
+  // Gallery filter + lightbox with prev/next through visible photos
+  var galFigs=$$('#gal figure'), lightIdx=0;
+  function visibleFigs(){return galFigs.filter(function(f){return f.style.display!=='none'})}
+  function galCount(){var n=visibleFigs().length;$('#galShowing').textContent='Showing '+n+' photo'+(n===1?'':'s')}
+  $$('#galFilters button').forEach(function(btn){btn.addEventListener('click',function(){
+    $$('#galFilters button').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');
     var f=btn.getAttribute('data-f');
-    $$('#gal figure').forEach(function(fig){fig.style.display=(f==='all'||fig.getAttribute('data-cat')===f)?'':'none'});
+    galFigs.forEach(function(fig){fig.style.display=(f==='all'||fig.getAttribute('data-cat')===f)?'':'none'});
+    galCount();
   })});
+  galCount();
   var lm=$('#lightModal');
-  $$('#gal figure').forEach(function(fig){fig.addEventListener('click',function(){
-    var img=fig.querySelector('img'); $('#lightImg').src=img.src; $('#lightImg').alt=img.alt; $('#lightCap').textContent=fig.querySelector('figcaption').textContent; lm.classList.add('open');
+  function showLight(){
+    var vis=visibleFigs(); if(!vis.length)return;
+    lightIdx=(lightIdx+vis.length)%vis.length;
+    var fig=vis[lightIdx], img=fig.querySelector('img');
+    $('#lightImg').src=img.src; $('#lightImg').alt=img.alt;
+    $('#lightCap').textContent=fig.querySelector('figcaption').textContent;
+    $('#lightCount').textContent=(lightIdx+1)+' / '+vis.length;
+  }
+  galFigs.forEach(function(fig){fig.addEventListener('click',function(){
+    lightIdx=visibleFigs().indexOf(fig); showLight(); lm.classList.add('open');
   })});
+  $('#lightPrev').addEventListener('click',function(){lightIdx--;showLight()});
+  $('#lightNext').addEventListener('click',function(){lightIdx++;showLight()});
+  document.addEventListener('keydown',function(e){
+    if(!lm.classList.contains('open'))return;
+    if(e.key==='ArrowLeft'){lightIdx--;showLight()}
+    if(e.key==='ArrowRight'){lightIdx++;showLight()}
+  });
 
   // Photo tour modal (Watch Tour)
-  var tour=[{img:'https://i.natgeofe.com/n/bd55aa92-9ddf-4e45-a923-3acf936f7fcf/fairmont-banff-springs-hotel-alberta-canada_4x3.jpg',t:'Banff Springs · Canada',x:'A castle resort in the forest below cloud-topped peaks, with the river running past — Fairmont Banff Springs.'},
-    {img:'https://images.pexels.com/photos/12901112/pexels-photo-12901112.jpeg?auto=compress&cs=tinysrgb&w=2000',t:'Matterhorn · Zermatt',x:'The most famous peak in the Alps, wrapped in sky and clouds above Zermatt, Switzerland.'},
-    {img:'https://a.storyblok.com/f/287000/3000x1688/debfe4a7e1/courchevel.jpg',t:'Courchevel · France',x:'Snow-white slopes and pine forest in the French Alps — skiing from the door, all winter long.'},
-    {img:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80',t:'Dolomites Lake · Italy',x:'A turquoise mountain lake under jagged Dolomite peaks — the view from our Lake View Suite.'},
-    {img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80',t:'Snow Peaks · Daylight',x:'Sunlit snow mountains in bright daylight — the panorama from the Peak Chalet terrace.'},
-    {img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2000&q=80',t:'Resort Pool · Outside',x:'The outdoor pool and sun deck, with green mountains rising right behind it.'},
-    {img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=2000&q=80',t:'Bright Suite · Inside',x:'A bright suite with a white bed, big windows and a glass-walled shower.'},
-    {img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=2000&q=80',t:'Deluxe Room · Inside',x:'The Deluxe Room — crisp white bed and bright window light, from $199 a night.'},
-    {img:'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=80',t:'Elegant Suite · Inside',x:'The Elegant Suite — a sofa lounge and a white bed, room for the whole family.'}];
+  var tour=[{img:'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=2000&q=80',t:'Banff Springs · Canada',x:'A castle resort in the forest below cloud-topped peaks, with the river running past — Fairmont Banff Springs.'},
+    {img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80',t:'Matterhorn · Zermatt',x:'The most famous peak in the Alps, wrapped in sky and clouds above Zermatt, Switzerland.'},
+    {img:'https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=2400&q=80',t:'Courchevel · France',x:'Snow-white slopes and pine forest in the French Alps — skiing from the door, all winter long.'},
+    {img:'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=80',t:'Dolomites Lake · Italy',x:'A turquoise mountain lake under jagged Dolomite peaks — the view from our Lake View Suite.'},
+    {img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80',t:'Snow Peaks · Daylight',x:'Sunlit snow mountains in bright daylight — the panorama from the Peak Chalet terrace.'},
+    {img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80',t:'Resort Pool · Outside',x:'The outdoor pool and sun deck, with green mountains rising right behind it.'},
+    {img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80',t:'Bright Suite · Inside',x:'A bright suite with a white bed, big windows and a glass-walled shower.'},
+    {img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80',t:'Deluxe Room · Inside',x:'The Deluxe Room — crisp white bed and bright window light, from $199 a night.'},
+    {img:'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80',t:'Elegant Suite · Inside',x:'The Elegant Suite — a sofa lounge and a white bed, room for the whole family.'}];
   var ti=0, tm=$('#tourModal');
   function showTour(){$('#tourImg').src=tour[ti].img;$('#tourTitle').textContent=tour[ti].t;$('#tourText').textContent=tour[ti].x}
   $('#watchBtn').addEventListener('click',function(){ti=0;showTour();tm.classList.add('open')});
@@ -550,6 +759,140 @@ a.ci:hover{background:#faf7ef}
   $$('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('.modal').classList.remove('open')})});
   $$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal').forEach(function(m){m.classList.remove('open')})});
+
+  // --- Dynamic layer ---
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animated hero: rotating headline + crossfading photos
+  var heroWords=['to Nature','to the Peaks','to the Clouds','to the Lake'];
+  var heroImgs=$$('.hero-bg img'), heroDots=$('#heroDots'), heroIdx=0, heroTimer, rotEl=$('#rotateWord');
+  heroImgs.forEach(function(_,i){
+    var b=document.createElement('button');b.setAttribute('aria-label','Show hero photo '+(i+1));b.innerHTML='<i></i>';
+    if(i===0)b.classList.add('on');
+    b.addEventListener('click',function(){showHero(i);restartHero()});
+    heroDots.appendChild(b);
+  });
+  function showHero(n){
+    heroIdx=(n+heroImgs.length)%heroImgs.length;
+    heroImgs.forEach(function(im,i){im.classList.toggle('on',i===heroIdx)});
+    Array.prototype.forEach.call(heroDots.children,function(d,i){d.classList.toggle('on',i===heroIdx)});
+    if(reduced){rotEl.textContent=heroWords[heroIdx];return}
+    rotEl.classList.add('swap');
+    setTimeout(function(){rotEl.textContent=heroWords[heroIdx];rotEl.classList.remove('swap')},450);
+  }
+  function restartHero(){clearInterval(heroTimer);if(!reduced)heroTimer=setInterval(function(){showHero(heroIdx+1)},4200)}
+  restartHero();
+
+  // Animated hero counters
+  $$('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count')), dec=+(el.getAttribute('data-dec')||0);
+    if(reduced){el.textContent=target.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return}
+    var start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1400,1);var v=target*(1-Math.pow(1-p,3));
+      el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+
+  // Rooms: filter, sort, detail popup, pick-to-book
+  var roomCards=$$('.room-card'), roomWrap=$('#roomCards'), roomOrder=roomCards.slice(), currentRoomCard=null;
+  function roomShowing(){var n=roomCards.filter(function(c){return c.style.display!=='none'}).length;
+    $('#roomShowing').textContent='Showing '+n+' of '+roomCards.length+' stays'}
+  $$('#roomFilters button').forEach(function(btn){btn.addEventListener('click',function(){
+    $$('#roomFilters button').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');
+    var f=btn.getAttribute('data-rf');
+    roomCards.forEach(function(c){
+      var show=f==='all'||(' '+c.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;
+      c.style.display=show?'':'none'; if(show)c.classList.add('in');
+    });
+    roomShowing();
+  })});
+  roomShowing();
+  $('#roomSort').addEventListener('change',function(){
+    var v=this.value, sorted=roomOrder.slice();
+    if(v==='low')sorted.sort(function(a,b){return a.dataset.price-b.dataset.price});
+    if(v==='high')sorted.sort(function(a,b){return b.dataset.price-a.dataset.price});
+    if(v==='guests')sorted.sort(function(a,b){return b.dataset.guests-a.dataset.guests});
+    sorted.forEach(function(c){roomWrap.appendChild(c);c.classList.add('in')});
+    toast('Stays sorted: '+this.options[this.selectedIndex].text);
+  });
+  function pickRoom(card){
+    var r=names.indexOf(card.getAttribute('data-name')); if(r<0)return;
+    bookRoom.value=String(r); go(r); restart(); updateEstimate();
+    var enq=$('#enqRoom'); if(enq)enq.value=names[r];
+    document.getElementById('book').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+    toast(names[r]+' selected — estimate updated below');
+  }
+  roomCards.forEach(function(card){
+    card.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){pickRoom(card)})});
+    card.querySelectorAll('[data-detail]').forEach(function(b){b.addEventListener('click',function(){
+      currentRoomCard=card;
+      $('#roomImg').src=card.getAttribute('data-img'); $('#roomImg').alt=card.getAttribute('data-alt');
+      $('#roomTitle').textContent=card.getAttribute('data-name');
+      $('#roomDesc').textContent=card.getAttribute('data-desc');
+      $('#roomPrice').textContent='$'+card.getAttribute('data-price')+' / night';
+      $('#roomGuests').textContent='Up to '+card.getAttribute('data-guests');
+      $('#roomBed').textContent=card.getAttribute('data-bed');
+      $('#roomView').textContent=card.getAttribute('data-view');
+      $('#roomSpace').textContent=card.getAttribute('data-space');
+      $('#roomModal').classList.add('open');
+    })});
+  });
+  $('#roomBook').addEventListener('click',function(){
+    $('#roomModal').classList.remove('open');
+    if(currentRoomCard)pickRoom(currentRoomCard);
+  });
+
+  // Experience tabs
+  var exps=[
+    {img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80',alt:'Massage therapist pouring warm oil during a relaxing spa treatment',t:'Spa & Wellness',x:'Hot tub, sauna, steam and massage rooms — plus sunrise yoga on the deck, every morning at 7 AM.',list:['Massage and wellness treatments','Resort pool and sun deck outside','Sunrise yoga at 7 AM']},
+    {img:'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=80',alt:'Hikers with backpacks walking a mountain trail beneath snowy peaks',t:'Adventure Desk',x:'Guided treks, skiing, paragliding and lake trips — book at reception, gear included.',list:['Guided mountain treks','Skiing and paragliding','Lake trips, gear included']},
+    {img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80',alt:'The Matterhorn above Zermatt, Switzerland, wrapped in sky and clouds',t:'Summit Views & Sun Deck',x:'Wake up to a full mountain panorama — peaks, sky and drifting clouds, then read in the Lake Lounge as the light changes over the water.',list:['Full mountain panorama','Sun deck above the valley','Lake Lounge for slow afternoons']},
+    {img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80',alt:'Bright resort restaurant with breakfast tables and snow peaks outside the windows',t:'Fine Dining',x:'Restaurant and terrace café serving fresh local food all day in the light — breakfast with the peaks right outside the glass.',list:['Restaurant and terrace café','Fresh local food, all day','Breakfast facing the snow peaks']}
+  ];
+  $$('#expTabs button').forEach(function(btn){btn.addEventListener('click',function(){
+    $$('#expTabs button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+    var e=exps[+btn.getAttribute('data-exp')], body=$('#expBody'), img=$('#expImg');
+    function apply(){img.src=e.img;img.alt=e.alt;$('#expTitle').textContent=e.t;$('#expText').textContent=e.x;
+      $('#expList').innerHTML=e.list.map(function(li){return '<li>'+li+'</li>'}).join('');
+      body.classList.remove('exp-fade');img.style.opacity='1'}
+    if(reduced){apply();return}
+    body.classList.add('exp-fade'); img.style.opacity='0';
+    setTimeout(apply,320);
+  })});
+
+  // Rotating guest quotes
+  var quotes=[
+    {q:'“Woke up to snow peaks right outside our window. The brightest, calmest stay we have ever had — breakfast on the terrace was unreal.”',who:'Ananya & Rohan',sub:'Deluxe Room · Honeymoon stay'},
+    {q:'“Pool in the morning, trek in the afternoon, spa by evening. Staff arranged everything. Our kids still talk about the lake suite.”',who:'The Mehta Family',sub:'Lake View Suite · Family trip'},
+    {q:'“Booked the chalet for a work retreat. Fast Wi-Fi, huge views and total quiet at night. We extended by two days.”',who:'Daniel K.',sub:'Peak Chalet · Group retreat'}
+  ];
+  var qIdx=0, qTimer;
+  function showQuote(n){
+    qIdx=(n+quotes.length)%quotes.length;
+    var qt=$('#quoteText'), qw=$('#quoteWho');
+    function apply(){qt.textContent=quotes[qIdx].q;qw.innerHTML='<b>'+quotes[qIdx].who+'</b>'+quotes[qIdx].sub;
+      qt.classList.remove('swap');qw.classList.remove('swap')}
+    $$('#quoteNav button').forEach(function(b,i){b.classList.toggle('on',i===qIdx)});
+    if(reduced){apply();return}
+    qt.classList.add('swap');qw.classList.add('swap');setTimeout(apply,380);
+  }
+  function restartQuotes(){clearInterval(qTimer);if(!reduced)qTimer=setInterval(function(){showQuote(qIdx+1)},5500)}
+  $$('#quoteNav button').forEach(function(b){b.addEventListener('click',function(){showQuote(+b.getAttribute('data-q'));restartQuotes()})});
+  restartQuotes();
+
+  // Scrollspy for main nav
+  var spySections=['home','rooms','amenities','gallery','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){$$('nav.main a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)})}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    spySections.forEach(function(s){spy.observe(s)});
+  }
+
+  // Stagger card reveals
+  $$('.room-card,.amen').forEach(function(el,i){el.style.transitionDelay=((i%3)*90)+'ms'});
 
   // Toast + reveal
   var toastEl=$('#toast'), toastT;
