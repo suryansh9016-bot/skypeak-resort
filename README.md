@@ -1,7 +1,5 @@
 # SkyPeak Resort — Stay Closer to Nature
 
-Bright daylight mountain resort website. Mobile-friendly, with rooms, amenities, gallery, booking estimate, and big Call Now / WhatsApp buttons.
+Dynamic mountain resort website — white theme with gold accents, rotating hero, live booking bar with price estimate, filterable rooms, experiences, gallery, rotating guest quotes, and big Call Now / WhatsApp buttons (WhatsApp orange).
 
-Live site: enable GitHub Pages from the `main` branch (root) in Settings → Pages.
-
-Photos load at full size from their original sources (Unsplash / Pexels / NatGeo / Storyblok). The preview version in Muse inlines the same photos; two mountain photos in this GitHub copy use equivalent full-size Unsplash images because their original source URLs were not retrievable.
+Live site: https://suryansh9016-bot.github.io/skypeak-resort/
